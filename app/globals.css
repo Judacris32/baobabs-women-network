@@ -1,0 +1,266 @@
+@import "tailwindcss";
+
+/* Dark mode is driven by a `dark` class on <html>, set by the theme script
+   in app/layout.tsx. Light mode is the default for every new visitor. */
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* ------------------------------------------------------------------
+   Brand palette (fixed values, straight from the palette board)
+   ------------------------------------------------------------------ */
+:root {
+  /* Light set */
+  --plum: #5a0d4f;
+  --magenta: #d81b7d;
+  --mauve: #b56590;
+  --blush: #f8d6e6;
+  --cream: #fff7f9;
+  --plum-ink: #3a1f3b;
+  --gold: #f4b400;
+
+  /* Dark set */
+  --deep-plum: #3b0a3a;
+  --grape: #5d1a5b;
+  --vibrant-pink: #e43a9a;
+  --lilac-mist: #c78eb6;
+  --lavender-grey: #e4d7e8;
+  --soft-mist: #f7f2f9;
+  --amber-gold: #f4b400;
+
+  /* ----------------------------------------------------------------
+     Semantic tokens — LIGHT (default)
+     ---------------------------------------------------------------- */
+  --page: var(--cream);
+  --soft: #fdeaf2;            /* a lighter step of Blush, for alternating sections */
+  --tint: var(--blush);       /* full Blush, for feature sections */
+  --card: #ffffff;
+  --card-alt: #fff2f7;
+  --lilac: #f4e7f2;           /* soft lilac sections */
+  --sun: #fff4dc;             /* warm gold-tinted sections */
+  --heading: var(--plum);
+  --body: var(--plum-ink);
+  --muted: #6f4a68;           /* AA on cream, blush and white */
+  --brand: var(--magenta);    /* primary buttons, links */
+  --brand-hover: #b0126a;     /* deeper on hover, white text stays AA */
+  --brand-ink: #b0126a;       /* magenta for small text on cream, blush and white */
+  --on-brand: #ffffff;
+  --accent: var(--mauve);     /* icons, small decorative accents */
+  --accent-strong: #9c4877;   /* mauve deepened for text use (AA) */
+  --line: rgb(90 13 79 / 0.12);
+  --line-strong: rgb(90 13 79 / 0.22);
+  --band: var(--plum);        /* deep feature bands */
+  --band-2: #42093a;
+  --on-band: var(--soft-mist);
+  --on-band-muted: rgb(247 242 249 / 0.74);
+  --marker: rgb(244 180 0 / 0.38); /* highlighter behind accent words */
+  --shadow: 58 31 59;
+  --nav-glass: rgb(255 247 249 / 0.78);
+}
+
+/* ------------------------------------------------------------------
+   Semantic tokens — DARK
+   ------------------------------------------------------------------ */
+.dark {
+  --page: var(--deep-plum);
+  --soft: #45104a;
+  --tint: #4f1550;
+  --card: var(--grape);
+  --card-alt: #521750;
+  --lilac: #430e4a;
+  --sun: #4a1636;
+  --heading: var(--soft-mist);
+  --body: var(--lavender-grey);
+  --muted: var(--lilac-mist);
+  /* Vibrant Pink, deepened a touch so white button text passes AA */
+  --brand: #d62a8c;
+  --brand-hover: #b81f78;
+  --brand-ink: #f48fc6;       /* light pink for text on deep plum */
+  --on-brand: #ffffff;
+  --accent: var(--lilac-mist);
+  --accent-strong: var(--lilac-mist);
+  --line: rgb(247 242 249 / 0.12);
+  --line-strong: rgb(247 242 249 / 0.22);
+  --band: #2a0729;
+  --band-2: #1f051e;
+  --on-band: var(--soft-mist);
+  --on-band-muted: rgb(247 242 249 / 0.74);
+  --marker: rgb(244 180 0 / 0.22);
+  --shadow: 10 0 12;
+  --nav-glass: rgb(59 10 58 / 0.78);
+  color-scheme: dark;
+}
+
+@theme inline {
+  /* fixed brand colours */
+  --color-plum: var(--plum);
+  --color-magenta: var(--magenta);
+  --color-mauve: var(--mauve);
+  --color-blush: var(--blush);
+  --color-cream: var(--cream);
+  --color-plum-ink: var(--plum-ink);
+  --color-gold: var(--gold);
+  --color-deep-plum: var(--deep-plum);
+  --color-grape: var(--grape);
+  --color-vibrant: var(--vibrant-pink);
+  --color-lilac: var(--lilac-mist);
+  --color-lavender: var(--lavender-grey);
+  --color-mist: var(--soft-mist);
+
+  /* theme-aware tokens */
+  --color-page: var(--page);
+  --color-soft: var(--soft);
+  --color-tint: var(--tint);
+  --color-card: var(--card);
+  --color-card-alt: var(--card-alt);
+  --color-lilac: var(--lilac);
+  --color-sun: var(--sun);
+  --color-heading: var(--heading);
+  --color-body: var(--body);
+  --color-muted: var(--muted);
+  --color-brand: var(--brand);
+  --color-brand-hover: var(--brand-hover);
+  --color-brand-ink: var(--brand-ink);
+  --color-on-brand: var(--on-brand);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-band: var(--band);
+  --color-band-2: var(--band-2);
+  --color-on-band: var(--on-band);
+  --color-on-band-muted: var(--on-band-muted);
+
+  --font-display: "Fraunces Variable", Georgia, serif;
+  --font-body: "Manrope Variable", ui-sans-serif, system-ui, sans-serif;
+
+  --ease-brand: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+html {
+  background: var(--page);
+}
+
+body {
+  background: var(--page);
+  color: var(--body);
+  font-family: var(--font-body);
+  transition: background-color 0.4s var(--ease-brand), color 0.4s var(--ease-brand);
+}
+
+h1,
+h2,
+h3,
+h4,
+.font-display {
+  font-family: var(--font-display);
+  font-optical-sizing: auto;
+}
+
+::selection {
+  background: var(--blush);
+  color: var(--plum);
+}
+
+/* Accent words — italic serif with a highlighter stroke on light surfaces */
+.accent-marker {
+  font-style: italic;
+  color: var(--brand-ink);
+  background-image: linear-gradient(transparent 62%, var(--marker) 62%, var(--marker) 92%, transparent 92%);
+  background-repeat: no-repeat;
+  padding: 0 0.08em;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+/* Accent words on photos and deep bands — pink-to-gold gradient text */
+.accent-glow {
+  font-style: italic;
+  background-image: linear-gradient(100deg, #f7a8cf 0%, #f4b400 100%);
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  padding-right: 0.06em;
+}
+
+.shadow-soft {
+  box-shadow: 0 1px 2px rgb(var(--shadow) / 0.06), 0 12px 32px -12px rgb(var(--shadow) / 0.18);
+}
+.shadow-lift {
+  box-shadow: 0 2px 4px rgb(var(--shadow) / 0.06), 0 28px 60px -24px rgb(var(--shadow) / 0.35);
+}
+
+/* Deep berry gradient band */
+.bg-berry {
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgb(216 27 125 / 0.45) 0%, transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgb(244 180 0 / 0.16) 0%, transparent 70%),
+    linear-gradient(135deg, #6e1059 0%, #5a0d4f 45%, #3b0a3a 100%);
+}
+.dark .bg-berry {
+  background:
+    radial-gradient(60% 70% at 100% 0%, rgb(228 58 154 / 0.35) 0%, transparent 70%),
+    radial-gradient(50% 60% at 0% 100%, rgb(244 180 0 / 0.12) 0%, transparent 70%),
+    linear-gradient(135deg, #4f1550 0%, #3b0a3a 50%, #24061f 100%);
+}
+
+/* Dotted texture for light sections */
+.bg-dots {
+  background-image: radial-gradient(rgb(90 13 79 / 0.13) 1.2px, transparent 1.2px);
+  background-size: 22px 22px;
+}
+.dark .bg-dots {
+  background-image: radial-gradient(rgb(247 242 249 / 0.08) 1.2px, transparent 1.2px);
+}
+
+/* Soft shadow so centred hero copy stays crisp over bright photos */
+.hero-text h1,
+.hero-text p {
+  text-shadow: 0 2px 22px rgb(26 4 25 / 0.55), 0 1px 3px rgb(26 4 25 / 0.35);
+}
+.hero-text .accent-glow {
+  text-shadow: none;
+  filter: drop-shadow(0 2px 14px rgb(26 4 25 / 0.55));
+}
+
+/* Fine grain to keep flat colour from feeling digital */
+.grain {
+  position: relative;
+  isolation: isolate;
+}
+.grain::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  opacity: 0.05;
+  z-index: 1;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='200' height='200'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes marquee {
+  from { transform: translateX(0); }
+  to { transform: translateX(-50%); }
+}
+.animate-marquee {
+  animation: marquee var(--marquee-duration, 40s) linear infinite;
+}
+.animate-marquee-reverse {
+  animation: marquee var(--marquee-duration, 40s) linear infinite reverse;
+}
+
+/* While the theme is switching, stop every transition so nothing flashes */
+.theme-switching *,
+.theme-switching *::before,
+.theme-switching *::after {
+  transition: none !important;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
