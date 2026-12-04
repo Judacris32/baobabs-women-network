@@ -9,11 +9,10 @@ import { mentors } from "@/content/site";
 export default function MentorsPreview() {
   const loop = [...mentors, ...mentors];
   return (
-    <Section tone="band" id="mentors">
+    <Section tone="tint" id="mentors" glow="none">
       <Container>
         <SectionHeading
-          tone="dark"
-          label="Meet some of our mentors"
+          label="Meet our mentors"
           title="Women who've"
           accent="been there."
           intro="Engineers, founders, investors, analysts and storytellers who have built real careers and want to show the next generation what is possible."
@@ -24,7 +23,7 @@ export default function MentorsPreview() {
           <div className="animate-marquee flex w-max gap-5 px-3" style={{ ["--marquee-duration" as string]: "70s" }}>
             {loop.map((m, i) => (
               <div key={i} className="w-60 shrink-0 sm:w-64" aria-hidden={i >= mentors.length ? true : undefined}>
-                <MentorCard {...m} sizes="260px" onDark />
+                <MentorCard {...m} sizes="260px" />
               </div>
             ))}
           </div>
@@ -32,10 +31,10 @@ export default function MentorsPreview() {
       </Reveal>
       <Container>
         <Reveal className="mt-12 flex flex-col items-center justify-center gap-3 sm:flex-row">
-          <Button href="/mentors" variant="gold">
+          <Button href="/mentors">
             Meet all our mentors
           </Button>
-          <Button href="/mentors#become-a-mentor" variant="glass">
+          <Button href="/mentors#become-a-mentor" variant="outline">
             Become a mentor
           </Button>
         </Reveal>

@@ -3,9 +3,7 @@ import PageHero from "@/components/ui/PageHero";
 import StoryLong from "@/components/about/StoryLong";
 import MissionVision from "@/components/about/MissionVision";
 import Values from "@/components/home/Values";
-import Approach from "@/components/about/Approach";
 import Journey from "@/components/about/Journey";
-import Impact from "@/components/home/Impact";
 import { heroes } from "@/lib/images";
 import { heroImages } from "@/content/site";
 
@@ -31,10 +29,8 @@ export default function AboutPage() {
       />
       <StoryLong />
       <MissionVision />
-      <Values />
-      <Approach />
+      <Values tone="sun" />
       <Journey />
-      <Impact />
     </>
   );
 }

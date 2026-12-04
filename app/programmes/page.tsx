@@ -1,12 +1,9 @@
 import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import Button from "@/components/ui/Button";
-import Pillars from "@/components/programmes/Pillars";
 import Offerings from "@/components/programmes/Offerings";
 import Spotlight from "@/components/home/Spotlight";
-import Audiences from "@/components/programmes/Audiences";
 import HowItWorks from "@/components/home/HowItWorks";
-import Outcomes from "@/components/programmes/Outcomes";
 import CohortMentors from "@/components/programmes/CohortMentors";
 import FaqSection from "@/components/home/FaqSection";
 import { heroes } from "@/lib/images";
@@ -39,10 +36,8 @@ export default function ProgrammesPage() {
           </Button>
         </div>
       </PageHero>
-      <Pillars />
       <Offerings />
       <Spotlight showDetails={false} />
-      <Audiences />
       <HowItWorks
         tone="tint"
         iconSet="journey"
@@ -52,7 +47,6 @@ export default function ProgrammesPage() {
         accent="looks like."
         intro="Every cohort follows the same simple rhythm, so you always know what comes next and where you are heading."
       />
-      <Outcomes />
       <CohortMentors />
       <FaqSection tone="tint" items={programmeFaqs} title="Programme questions," accent="answered." />
     </>

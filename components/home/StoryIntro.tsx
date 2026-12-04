@@ -8,7 +8,7 @@ import { fields, story } from "@/content/site";
 
 export default function StoryIntro() {
   return (
-    <Section tone="lilac" id="about" dots glow="left">
+    <Section tone="page" id="about" dots glow="left">
       <Container className="relative">
         <SectionHeading label="Our story" title="Rooted in strength." accent="Reaching for tomorrow." intro={story.intro} />
 

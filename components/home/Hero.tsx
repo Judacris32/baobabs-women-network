@@ -94,8 +94,8 @@ export default function Hero() {
               className="mt-10 flex flex-col items-center gap-3 sm:flex-row"
             >
               <Button href="/join">Join the network</Button>
-              <Button href="/get-involved" variant="glass">
-                Partner with us
+              <Button href="/mentors" variant="glass">
+                Meet our mentors
               </Button>
             </motion.div>
 

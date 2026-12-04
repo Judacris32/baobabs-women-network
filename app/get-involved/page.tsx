@@ -2,14 +2,11 @@ import type { Metadata } from "next";
 import PageHero from "@/components/ui/PageHero";
 import Button from "@/components/ui/Button";
 import WaysToHelp from "@/components/involve/WaysToHelp";
-import WhyPartner from "@/components/involve/WhyPartner";
 import Tiers from "@/components/involve/Tiers";
-import HowItWorks from "@/components/home/HowItWorks";
-import Volunteer from "@/components/involve/Volunteer";
 import PartnerGrid from "@/components/involve/PartnerGrid";
 import FaqSection from "@/components/home/FaqSection";
 import { heroes } from "@/lib/images";
-import { heroImages, partnerFaqs, partnerProcess, site } from "@/content/site";
+import { heroImages, partnerFaqs, site } from "@/content/site";
 
 export const metadata: Metadata = {
   title: "Get involved",
@@ -41,18 +38,7 @@ export default function GetInvolvedPage() {
         </div>
       </PageHero>
       <WaysToHelp />
-      <WhyPartner />
       <Tiers />
-      <HowItWorks
-        tone="tint"
-        iconSet="partner"
-        items={partnerProcess}
-        label="How partnering works"
-        title="Simple from the"
-        accent="first hello."
-        intro="We keep things clear and friendly, so you always know what your support is doing and who it is reaching."
-      />
-      <Volunteer />
       <PartnerGrid />
       <FaqSection tone="soft" items={partnerFaqs} title="Partner questions," accent="answered." />
     </>

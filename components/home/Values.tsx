@@ -16,7 +16,7 @@ const icons = [
 ];
 const looks: CardLook[] = ["white", "plum", "white", "white"];
 
-export default function Values({ tone = "tint" }: { tone?: "sun" | "tint" | "lilac" | "soft" }) {
+export default function Values({ tone = "tint" }: { tone?: "sun" | "tint" | "lilac" | "soft" | "page" }) {
   return (
     <Section tone={tone} glow="none">
       <SectionDecor />
