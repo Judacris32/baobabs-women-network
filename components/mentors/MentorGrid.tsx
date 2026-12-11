@@ -8,12 +8,11 @@ import Lightbox from "@/components/ui/Lightbox";
 import { Stagger, StaggerItem } from "@/components/ui/Reveal";
 import MentorCard from "./MentorCard";
 import { mentors } from "@/content/site";
-import { mentorImages } from "@/lib/images";
 
 export default function MentorGrid() {
   const [open, setOpen] = useState<number | null>(null);
   const items = mentors.map((m) => ({
-    src: mentorImages[m.image as keyof typeof mentorImages],
+    src: m.image,
     alt: `${m.name}, ${m.title}`,
   }));
   return (
@@ -25,9 +24,9 @@ export default function MentorGrid() {
           accent="your corner."
           intro="These are some of the women who give their time to our cohorts. Tap any card to see it up close."
         />
-        <Stagger className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-3 sm:gap-5 lg:grid-cols-5" gap={0.06}>
+        <Stagger className="mt-16 flex flex-wrap justify-center gap-4 sm:gap-5" gap={0.06}>
           {mentors.map((m, i) => (
-            <StaggerItem key={m.name}>
+            <StaggerItem key={m.image} className="w-[calc(50%-0.5rem)] sm:w-[calc(33.333%-0.834rem)] lg:w-[calc(25%-0.9375rem)] xl:w-[calc(20%-1rem)]">
               <MentorCard {...m} onClick={() => setOpen(i)} />
             </StaggerItem>
           ))}

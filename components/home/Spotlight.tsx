@@ -21,7 +21,6 @@ import SectionHeading from "@/components/ui/SectionHeading";
 import Button from "@/components/ui/Button";
 import { Reveal, Stagger, StaggerItem } from "@/components/ui/Reveal";
 import { digitalFutures } from "@/content/site";
-import { mentorImages } from "@/lib/images";
 
 const gainIcons: LucideIcon[] = [Users, Lightbulb, Cpu, Compass, Briefcase, Sparkles, PiggyBank];
 const tracks = ["Technology", "Finance", "Project management", "Career growth"];
@@ -84,7 +83,7 @@ function ProgrammeCard() {
               .map((m) => (
                 <span key={m.image} className="relative h-11 w-11 overflow-hidden rounded-full bg-plum ring-2 ring-[#4a0b42]">
                   <Image
-                    src={mentorImages[m.image as keyof typeof mentorImages]}
+                    src={m.image as string}
                     alt={`${m.name}, ${m.role}`}
                     fill
                     sizes="44px"

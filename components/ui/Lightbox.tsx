@@ -6,7 +6,7 @@ import { useCallback, useEffect } from "react";
 import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import { EASE } from "@/lib/motion";
 
-export type LightboxItem = { src: StaticImageData; alt: string; caption?: string };
+export type LightboxItem = { src: StaticImageData | string; alt: string; caption?: string; width?: number; height?: number };
 
 export default function Lightbox({
   items,
@@ -69,7 +69,9 @@ export default function Lightbox({
             <Image
               src={item.src}
               alt={item.alt}
-              placeholder="blur"
+              {...(typeof item.src === "string"
+                ? { width: item.width ?? 866, height: item.height ?? 897 }
+                : { placeholder: "blur" as const })}
               sizes="(min-width: 768px) 768px, 100vw"
               className="h-auto max-h-[78vh] w-auto rounded-2xl object-contain shadow-2xl"
             />

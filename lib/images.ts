@@ -8,16 +8,6 @@ import statMentored from "@/public/stat-mentored.jpg";
 import statParticipantsBg from "@/public/stat-participants-bg.jpg";
 import statMentoredBg from "@/public/stat-mentored-bg.jpg";
 
-import odunayo from "@/public/mentor-odunayo-eweniyi.jpg";
-import sandra from "@/public/mentor-sandra-nwoso.jpeg";
-import rosemary from "@/public/mentor-rosemary.jpeg";
-import chioma from "@/public/mentor-chioma-ifeanyi-eze.jpg";
-import yemi from "@/public/mentor-yemi-keri.jpg";
-import peace from "@/public/mentor-peace-itimi.jpg";
-import fara from "@/public/mentor-fara-ashiru-jituboh.jpg";
-import omolara from "@/public/mentor-omolara-adejuwon.jpg";
-import ada from "@/public/mentor-ada-oyom.jpg";
-import adora from "@/public/mentor-adora-nwodo.jpg";
 
 import baobabMfb from "@/public/partner-baobab-microfinance.png";
 import sterling from "@/public/partner-sterling-bank.jpg";
@@ -36,7 +26,6 @@ export const photos = {
   statMentoredBg,
 };
 
-export const mentorImages = { odunayo, sandra, rosemary, chioma, yemi, peace, fara, omolara, ada, adora };
 
 export const partnerImages = { baobabMfb, sterling, dangote, boi, pod, ait, radioNigeria, communityRadio };
 

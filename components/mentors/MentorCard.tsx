@@ -1,6 +1,5 @@
 import Image from "next/image";
 import { Expand } from "lucide-react";
-import { mentorImages } from "@/lib/images";
 
 /** Image-only mentor card: names and roles are already on each photo card. */
 export default function MentorCard({
@@ -18,13 +17,13 @@ export default function MentorCard({
   onClick?: () => void;
   sizes?: string;
 }) {
-  const src = mentorImages[image as keyof typeof mentorImages];
   const inner = (
     <div className="relative overflow-hidden rounded-[1.4rem] bg-plum">
       <Image
-        src={src}
+        src={image}
         alt={`${name}, ${title}, Baobabs Women Network mentor`}
-        placeholder="blur"
+        width={866}
+        height={897}
         sizes={sizes}
         className="h-auto w-full transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover:scale-[1.05]"
       />

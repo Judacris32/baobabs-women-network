@@ -10,7 +10,7 @@ export const site = {
   domain: "baobabswomennetwork.com",
   url: "https://baobabswomennetwork.com",
   // TODO: confirm this inbox exists before launch.
-  email: "info@baobabswomennetwork.com",
+  email: "hello@baobabswomennetwork.com",
   founded: "March 2021",
   foundedYear: 2021,
   city: "Lagos",
@@ -212,8 +212,8 @@ export const digitalFutures = {
   whoCanApply:
     "Young women passionate about technology, business, innovation and professional growth.",
   mentors: [
-    { image: "chioma" as string | null, name: "Chioma Ifeanyi Eze", role: "Accountant", topics: "Finance, financial literacy and career growth" },
-    { image: "sandra", name: "Sandra Stephanie Nwosu", role: "IT Project Manager", topics: "Technology, project management and career development" },
+    { image: "/mentors/chioma-ifeanyi-eze.jpg" as string | null, name: "Chioma Ifeanyi Eze", role: "Accountant", topics: "Finance, financial literacy and career growth" },
+    { image: "/mentors/sandra-nwosu.jpg", name: "Sandra Stephanie Nwosu", role: "IT Project Manager", topics: "Technology, project management and career development" },
     // No name card image yet, so this mentor is not shown on the site. Add an image to show her.
     { image: null, name: "Ire Aderinokun", role: "Software Engineer", topics: "Software engineering, digital skills and tech careers" },
   ],
@@ -245,18 +245,32 @@ export const steps = [
 /* ------------------------------------------------------------------ */
 /* Mentors                                                             */
 /* ------------------------------------------------------------------ */
-export const mentors = [
-  { image: "odunayo", name: "Odunayo Eweniyi", title: "Fintech Executive & Investor" },
-  { image: "sandra", name: "Sandra Stephanie Nwosu", title: "IT Project Manager" },
-  { image: "rosemary", name: "Rosemary Rashidatu Ohenlen", title: "Data Analyst" },
-  { image: "chioma", name: "Chioma Ifeanyi Eze", title: "Accountant" },
-  { image: "yemi", name: "Yemi Keri", title: "Angel Investor & Executive" },
-  { image: "peace", name: "Peace Itimi", title: "Product Marketer & Storyteller" },
-  { image: "fara", name: "Fara Ashiru Jituboh", title: "CEO & CTO at Okra" },
-  { image: "omolara", name: "Omolara Adejuwon", title: "Engineering Lead & Mobile Specialist" },
-  { image: "ada", name: "Ada Nduka Oyom", title: "Developer Relations Specialist" },
-  { image: "adora", name: "Adora Nwodo", title: "Software Engineer & Founder" },
-] as const;
+/**
+ * MENTORS: how to add a new mentor
+ * 1. Save her name card image in /public/mentors (e.g. "jane-doe.jpg").
+ *    Cards look best at the same shape as the others, about 866 x 897 px.
+ * 2. Add one line below with the image path, her name and her title.
+ *    The name and title are not shown on the page (they are already on the
+ *    card image). They are used as the image description for screen readers
+ *    and search engines.
+ * The order here is the order on the homepage slider and the Mentors page.
+ */
+export type Mentor = { image: string; name: string; title: string };
+
+export const mentors: Mentor[] = [
+  { image: "/mentors/odunayo-eweniyi.jpg", name: "Odunayo Eweniyi", title: "Fintech Executive & Investor" },
+  { image: "/mentors/sandra-nwosu.jpg", name: "Sandra Stephanie Nwosu", title: "IT Project Manager" },
+  { image: "/mentors/rosemary-ohenlen.jpg", name: "Rosemary Rashidatu Ohenlen", title: "Data Analyst" },
+  { image: "/mentors/rosemary-kitinang-ndo.jpg", name: "Rosemary Kitinang Ndo", title: "Digital Technology Project Management" },
+  { image: "/mentors/tinuola-odeyemi.jpg", name: "Tinuola Odeyemi", title: "Data Analyst" },
+  { image: "/mentors/chioma-ifeanyi-eze.jpg", name: "Chioma Ifeanyi Eze", title: "Accountant" },
+  { image: "/mentors/yemi-keri.jpg", name: "Yemi Keri", title: "Angel Investor & Executive" },
+  { image: "/mentors/peace-itimi.jpg", name: "Peace Itimi", title: "Product Marketer & Storyteller" },
+  { image: "/mentors/fara-ashiru-jituboh.jpg", name: "Fara Ashiru Jituboh", title: "CEO & CTO at Okra" },
+  { image: "/mentors/omolara-adejuwon.jpg", name: "Omolara Adejuwon", title: "Engineering Lead & Mobile Specialist" },
+  { image: "/mentors/ada-nduka-oyom.jpg", name: "Ada Nduka Oyom", title: "Developer Relations Specialist" },
+  { image: "/mentors/adora-nwodo.jpg", name: "Adora Nwodo", title: "Software Engineer & Founder" },
+];
 
 export const mentorTypes = [
   { title: "Professors & academics", copy: "Teachers who still light up at a good question and bring depth to every session." },
